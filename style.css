@@ -1,0 +1,1488 @@
+
+/* =========================================================
+   VORTEXOS — VORTEX BLUE THEME
+   Stage 2: Complete stylesheet
+   ========================================================= */
+
+/* ---------- 1. GLOBAL SETTINGS ---------- */
+
+:root {
+    --navy: #07152d;
+    --deep-navy: #030914;
+    --panel: rgba(10, 25, 55, 0.88);
+    --panel-light: rgba(20, 42, 80, 0.78);
+
+    --blue: #2563eb;
+    --cyan: #00bfff;
+    --light-cyan: #8be9ff;
+    --purple: #8b5cf6;
+
+    --text: #f4f8ff;
+    --muted: #a9bad4;
+    --border: rgba(0, 191, 255, 0.35);
+
+    --glow-blue: 0 0 15px rgba(0, 191, 255, 0.55);
+    --glow-purple: 0 0 15px rgba(139, 92, 246, 0.45);
+
+    --window-radius: 16px;
+    --taskbar-height: 70px;
+
+    --transition: 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--deep-navy);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    color: var(--text);
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ---------- 2. BACKGROUND EFFECTS ---------- */
+
+body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.16), transparent 35%),
+        linear-gradient(135deg, #030914, #07152d 55%, #101039);
+}
+
+#startup-screen,
+#login-screen,
+#account-screen,
+#logout-screen,
+#welcome-screen,
+#lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(0, 191, 255, 0.16), transparent 35%),
+        radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.15), transparent 40%),
+        linear-gradient(135deg, #020817, #07152d 60%, #100c32);
+}
+
+.screen:not(.active) {
+    display: none;
+}
+
+#startup-screen::before,
+#login-screen::before,
+#logout-screen::before,
+#welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(0, 191, 255, 0.08),
+        transparent,
+        rgba(139, 92, 246, 0.08),
+        transparent
+    );
+    animation: vortex-spin 24s linear infinite;
+}
+
+@keyframes vortex-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 0.65;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.4);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- 3. VORTEX CRYSTAL LOGO ---------- */
+
+.vortex-logo,
+#vortex-logo,
+#startup-logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light-cyan);
+    text-shadow: 0 0 15px var(--cyan), 0 0 35px var(--blue);
+    animation: float 4s ease-in-out infinite;
+}
+
+.logo-crystal {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, #8be9ff, #2563eb 55%, #8b5cf6);
+    clip-path: polygon(50% 0, 100% 30%, 82% 85%, 50% 100%, 18% 85%, 0 30%);
+    filter: drop-shadow(0 0 18px var(--cyan));
+}
+
+.logo-text {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #ffffff, var(--cyan), #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* ---------- 4. STARTUP SCREEN ---------- */
+
+#startup-screen {
+    flex-direction: column;
+    gap: 22px;
+    text-align: center;
+}
+
+#startup-screen h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: 6px;
+    text-shadow: var(--glow-blue);
+}
+
+#startup-screen p {
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+#startup-screen .logo,
+#startup-screen #startup-logo {
+    font-size: 5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+#startup-progress,
+.startup-progress,
+.progress-bar {
+    width: min(320px, 75vw);
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.15);
+}
+
+#startup-progress-bar,
+.startup-progress-fill,
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--blue), var(--cyan), var(--purple));
+    box-shadow: var(--glow-blue);
+    transition: width 0.3s ease;
+}
+
+#startup-skip {
+    margin-top: 12px;
+}
+
+
+/* ---------- 5. BUTTONS ---------- */
+
+button,
+.primary-button,
+.secondary-button {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 17px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(91, 55, 180, 0.9));
+    color: white;
+    font-weight: 600;
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+button:hover,
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-blue);
+    background: linear-gradient(135deg, #287bff, #7549e8);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.secondary-button {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.danger-button,
+button.danger {
+    background: linear-gradient(135deg, #a83255, #6b1c45);
+    border-color: rgba(255, 100, 140, 0.4);
+}
+
+
+/* ---------- 6. LOGIN AND ACCOUNT PANELS ---------- */
+
+#login-screen,
+#account-screen,
+#logout-screen {
+    gap: 35px;
+    padding: 25px;
+}
+
+#login-panel,
+#account-panel,
+.login-panel,
+.account-panel {
+    position: relative;
+    z-index: 2;
+    width: min(420px, 92vw);
+    padding: 32px;
+    border: 1px solid rgba(0, 191, 255, 0.45);
+    border-radius: 22px;
+    background: rgba(5, 17, 40, 0.76);
+    box-shadow:
+        0 0 35px rgba(0, 191, 255, 0.18),
+        0 0 70px rgba(139, 92, 246, 0.12),
+        inset 0 0 25px rgba(0, 191, 255, 0.05);
+    backdrop-filter: blur(20px);
+    animation: fade-in 0.7s ease;
+}
+
+#login-panel h1,
+#login-panel h2,
+#account-panel h1,
+#account-panel h2 {
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+#login-panel p,
+#account-panel p {
+    color: var(--muted);
+    text-align: center;
+}
+
+#goku-login-character,
+#goku-logout-character {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(5rem, 12vw, 9rem);
+    text-align: center;
+    filter: drop-shadow(0 0 20px rgba(0, 191, 255, 0.7));
+    animation: float 3s ease-in-out infinite;
+}
+
+#login-dialogue,
+#logout-dialogue {
+    position: relative;
+    z-index: 3;
+    max-width: 420px;
+    margin: 12px auto;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(4, 15, 35, 0.9);
+    color: var(--light-cyan);
+    text-align: center;
+    box-shadow: var(--glow-blue);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    border-radius: 9px;
+    background: rgba(2, 10, 27, 0.8);
+    color: var(--text);
+    transition: border var(--transition), box-shadow var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8196b5;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--cyan);
+    outline: none;
+    box-shadow: var(--glow-blue);
+}
+
+#login-panel button,
+#account-panel button {
+    width: 100%;
+}
+
+#login-message {
+    min-height: 20px;
+    margin-top: 10px;
+    color: var(--light-cyan);
+    text-align: center;
+}
+
+.avatar-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.avatar-options button {
+    width: 52px;
+    height: 52px;
+    padding: 5px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+
+/* ---------- 7. WELCOME SCREEN ---------- */
+
+#welcome-screen {
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px;
+    text-align: center;
+}
+
+#welcome-screen h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-shadow: var(--glow-blue);
+}
+
+.layout-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 18px;
+    width: min(800px, 95vw);
+}
+
+.layout-options button {
+    min-height: 150px;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+
+/* ---------- 8. MAIN DESKTOP ---------- */
+
+#vortex-desktop {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(0, 191, 255, 0.18), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(139, 92, 246, 0.2), transparent 40%),
+        linear-gradient(135deg, #030914, #07152d 60%, #100c32);
+}
+
+#vortex-desktop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image:
+        linear-gradient(rgba(0, 191, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 191, 255, 0.08) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+#desktop-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+}
+
+#desktop-header,
+.desktop-header {
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+#desktop-header > *,
+.desktop-header > * {
+    pointer-events: auto;
+}
+
+#desktop-header h1 {
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-shadow: var(--glow-blue);
+}
+
+
+/* ---------- 9. DESKTOP APPLICATION ICONS ---------- */
+
+#desktop-icons,
+.desktop-icons {
+    position: absolute;
+    top: 85px;
+    left: 20px;
+    z-index: 2;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, 90px);
+    gap: 8px 15px;
+    max-height: calc(100% - 180px);
+}
+
+.desktop-icon,
+.app-icon,
+#desktop-icons button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 82px;
+    min-height: 78px;
+    padding: 8px 4px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: white;
+    text-align: center;
+    font-size: 0.75rem;
+    text-shadow: 0 2px 5px #000;
+}
+
+.desktop-icon:hover,
+.app-icon:hover,
+#desktop-icons button:hover {
+    border-color: rgba(0, 191, 255, 0.45);
+    background: rgba(0, 191, 255, 0.13);
+    box-shadow: 0 0 18px rgba(0, 191, 255, 0.2);
+}
+
+.desktop-icon .icon,
+.app-icon .icon,
+.desktop-icon > span:first-child {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 8px rgba(0, 191, 255, 0.55));
+}
+
+
+/* ---------- 10. DESKTOP WIDGETS ---------- */
+
+#desktop-widgets,
+.desktop-widgets {
+    position: absolute;
+    top: 90px;
+    right: 25px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(260px, 30vw);
+}
+
+.widget {
+    padding: 16px;
+    border: 1px solid rgba(0, 191, 255, 0.25);
+    border-radius: 15px;
+    background: rgba(5, 20, 45, 0.6);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(12px);
+}
+
+.widget h3 {
+    margin-bottom: 8px;
+    color: var(--light-cyan);
+}
+
+#clock-widget,
+#quick-notes-widget,
+#weather-widget {
+    min-width: 0;
+}
+
+#clock-widget {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+
+/* ---------- 11. APPLICATION WINDOWS ---------- */
+
+.app-window,
+.window {
+    position: absolute;
+    top: 12%;
+    left: 18%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: min(760px, 75vw);
+    height: min(540px, 72vh);
+    min-width: 280px;
+    min-height: 180px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 191, 255, 0.42);
+    border-radius: var(--window-radius);
+    background: rgba(5, 16, 38, 0.94);
+    box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(0, 191, 255, 0.15);
+    backdrop-filter: blur(18px);
+    animation: fade-in 0.2s ease;
+}
+
+.app-window.active,
+.window.active {
+    z-index: 20;
+    border-color: rgba(0, 191, 255, 0.65);
+    box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(0, 191, 255, 0.22);
+}
+
+.window-titlebar,
+.titlebar,
+.app-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.22);
+    background: linear-gradient(90deg, rgba(15, 48, 100, 0.95), rgba(42, 25, 90, 0.95));
+    cursor: grab;
+    user-select: none;
+}
+
+.window-titlebar:active,
+.titlebar:active,
+.app-titlebar:active {
+    cursor: grabbing;
+}
+
+.window-titlebar h2,
+.titlebar h2,
+.app-titlebar h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.window-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.window-controls button {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 27px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.window-controls button:hover {
+    background: rgba(0, 191, 255, 0.4);
+}
+
+.window-controls .close-button,
+.window-controls button:last-child {
+    background: rgba(200, 45, 75, 0.7);
+}
+
+.window-content,
+.app-content {
+    flex: 1;
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+}
+
+.window-content h2,
+.app-content h2 {
+    margin-bottom: 12px;
+    color: var(--light-cyan);
+}
+
+.window.minimized,
+.app-window.minimized {
+    display: none;
+}
+
+.window.maximized,
+.app-window.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: calc(100% - var(--taskbar-height)) !important;
+    border-radius: 0;
+}
+
+
+/* ---------- 12. FILE MANAGER ---------- */
+
+#file-manager-window .window-content,
+.file-manager-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.file-toolbar,
+.file-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#file-drop-zone,
+.file-drop-zone {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 130px;
+    padding: 20px;
+    border: 2px dashed rgba(0, 191, 255, 0.4);
+    border-radius: 14px;
+    background: rgba(0, 191, 255, 0.05);
+    color: var(--muted);
+    text-align: center;
+}
+
+#file-drop-zone.dragover,
+.file-drop-zone.dragover {
+    border-color: var(--cyan);
+    background: rgba(0, 191, 255, 0.16);
+    box-shadow: var(--glow-blue);
+}
+
+.file-list,
+#file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-item {
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+
+/* ---------- 13. TEXT EDITOR ---------- */
+
+#text-editor-window textarea,
+#text-editor,
+.editor-textarea {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    resize: none;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #061124;
+    color: #d8f4ff;
+    font-family: Consolas, monospace;
+    line-height: 1.6;
+}
+
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+
+/* ---------- 14. CALCULATOR ---------- */
+
+.calculator,
+#calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calculator button,
+#calculator-buttons button {
+    min-height: 48px;
+    font-size: 1.1rem;
+}
+
+#calculator-display,
+.calculator-display {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 16px;
+    font-size: 1.6rem;
+    text-align: right;
+}
+
+
+/* ---------- 15. IMAGE VIEWER ---------- */
+
+#image-viewer-window img,
+#image-preview,
+.image-viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+    object-fit: contain;
+}
+
+.image-viewer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 12px;
+}
+
+
+/* ---------- 16. MEDIA PLAYER ---------- */
+
+#media-player-window video,
+#media-player-window audio,
+.media-player video,
+.media-player audio {
+    width: 100%;
+    max-height: 70%;
+    border-radius: 10px;
+}
+
+.media-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+
+/* ---------- 17. PDF READER ---------- */
+
+#pdf-reader-window iframe,
+#pdf-reader-window embed,
+.pdf-viewer iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+}
+
+
+/* ---------- 18. BROWSER APP ---------- */
+
+.browser-toolbar,
+#browser-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 9px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 17, 40, 0.95);
+}
+
+.browser-toolbar input,
+#browser-address {
+    flex: 1;
+    min-width: 100px;
+}
+
+.browser-content,
+#browser-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: white;
+    color: #111;
+}
+
+.browser-content iframe,
+#browser-content iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: none;
+    background: white;
+}
+
+.browser-bookmarks,
+#browser-bookmarks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+}
+
+
+/* ---------- 19. START MENU ---------- */
+
+#start-menu,
+.start-menu {
+    position: absolute;
+    bottom: calc(var(--taskbar-height) + 12px);
+    left: 50%;
+    z-index: 100;
+    width: min(430px, 94vw);
+    max-height: min(650px, 80vh);
+    padding: 20px;
+    overflow-y: auto;
+    border: 1px solid rgba(0, 191, 255, 0.4);
+    border-radius: 20px;
+    background: rgba(5, 16, 40, 0.96);
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.55), var(--glow-blue);
+    backdrop-filter: blur(22px);
+    transform: translateX(-50%);
+    animation: fade-in 0.18s ease;
+}
+
+#start-menu h2,
+.start-menu h2 {
+    margin-bottom: 14px;
+    color: var(--light-cyan);
+}
+
+#start-menu input,
+.start-menu input {
+    margin-bottom: 14px;
+}
+
+#start-menu .app-list,
+#start-menu .pinned-apps,
+.start-menu .app-list,
+.start-menu .pinned-apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+#start-menu button,
+.start-menu button {
+    min-width: 0;
+    padding: 10px 5px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* ---------- 20. FLOATING TASKBAR ---------- */
+
+#taskbar,
+.taskbar {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    min-height: var(--taskbar-height);
+    padding: 9px 14px;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    border-radius: 20px;
+    background: rgba(5, 15, 38, 0.78);
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.4), var(--glow-blue);
+    backdrop-filter: blur(22px);
+    transform: translateX(-50%);
+}
+
+#taskbar button,
+.taskbar button {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 1.4rem;
+}
+
+#taskbar button:hover,
+.taskbar button:hover {
+    border-color: var(--cyan);
+    background: rgba(0, 191, 255, 0.18);
+    box-shadow: var(--glow-blue);
+}
+
+#start-button,
+.start-button {
+    background: linear-gradient(135deg, var(--blue), var(--purple)) !important;
+}
+
+.taskbar-divider {
+    width: 1px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+#system-tray,
+.system-tray {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#system-tray span,
+.system-tray span {
+    font-size: 0.8rem;
+}
+
+
+/* ---------- 21. NOTIFICATION CENTER ---------- */
+
+#notification-center,
+.notification-center {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 300;
+    width: min(340px, 90vw);
+    max-height: 75vh;
+    padding: 18px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: rgba(5, 16, 40, 0.96);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), var(--glow-blue);
+    backdrop-filter: blur(20px);
+}
+
+.notification {
+    margin-top: 10px;
+    padding: 12px;
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* ---------- 22. CONTEXT MENU ---------- */
+
+#context-menu,
+.context-menu {
+    position: absolute;
+    z-index: 500;
+    min-width: 190px;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(5, 16, 40, 0.97);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), var(--glow-blue);
+    backdrop-filter: blur(18px);
+}
+
+#context-menu button,
+.context-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    text-align: left;
+}
+
+#context-menu button:hover,
+.context-menu button:hover {
+    background: rgba(0, 191, 255, 0.18);
+}
+
+
+/* ---------- 23. SETTINGS ---------- */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 15px;
+    min-height: 100%;
+}
+
+.settings-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.settings-sidebar button {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.settings-content {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ---------- 24. PROFILE AND LOCK SCREEN ---------- */
+
+#profile-panel,
+.profile-panel {
+    position: absolute;
+    top: 75px;
+    right: 20px;
+    z-index: 250;
+    width: min(300px, 90vw);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(5, 16, 40, 0.96);
+    box-shadow: var(--glow-blue);
+}
+
+#lock-screen {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+}
+
+#lock-screen h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    text-shadow: var(--glow-blue);
+}
+
+
+/* ---------- 25. SEARCH ---------- */
+
+#desktop-search,
+.desktop-search {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    z-index: 400;
+    width: min(520px, 90vw);
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(5, 16, 40, 0.97);
+    box-shadow: var(--glow-blue);
+    transform: translateX(-50%);
+}
+
+.search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+
+/* ---------- 26. VIRTUAL DESKTOPS ---------- */
+
+#virtual-desktops,
+.virtual-desktops {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.virtual-desktop {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.virtual-desktop.active {
+    border-color: var(--cyan);
+    background: rgba(0, 191, 255, 0.2);
+}
+
+
+/* ---------- 27. RECYCLE BIN, GAMES AND APP LIBRARY ---------- */
+
+.app-grid,
+.games-grid,
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 12px;
+}
+
+.app-card,
+.game-card,
+.library-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-height: 120px;
+    padding: 14px;
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.045);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.app-card:hover,
+.game-card:hover,
+.library-card:hover {
+    border-color: var(--cyan);
+    background: rgba(0, 191, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+
+/* ---------- 28. DIALOGS AND UPDATE NOTICES ---------- */
+
+#dialog-container,
+.dialog-container {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.dialog,
+.modal {
+    width: min(430px, 94vw);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: #081832;
+    box-shadow: var(--glow-blue);
+}
+
+#update-notification,
+.update-notification {
+    position: absolute;
+    right: 20px;
+    bottom: calc(var(--taskbar-height) + 25px);
+    z-index: 350;
+    max-width: 320px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(5, 16, 40, 0.96);
+    box-shadow: var(--glow-blue);
+}
+
+
+/* ---------- 29. SCROLLBARS ---------- */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #2563eb #07152d;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+*::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: linear-gradient(var(--cyan), var(--purple));
+}
+
+
+/* ---------- 30. LIGHT MODE ---------- */
+
+body.light-mode {
+    --text: #14213d;
+    --muted: #53657e;
+    --panel: rgba(235, 245, 255, 0.94);
+    --panel-light: rgba(220, 235, 255, 0.9);
+    --border: rgba(37, 99, 235, 0.35);
+
+    color: var(--text);
+    background: linear-gradient(135deg, #dcecff, #f4f7ff);
+}
+
+body.light-mode #vortex-desktop {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 191, 255, 0.2), transparent 40%),
+        linear-gradient(135deg, #dcecff, #eef2ff);
+}
+
+body.light-mode .app-window,
+body.light-mode .window,
+body.light-mode #start-menu,
+body.light-mode .start-menu,
+body.light-mode #notification-center,
+body.light-mode .notification-center {
+    color: #14213d;
+    background: rgba(238, 246, 255, 0.96);
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    color: #14213d;
+    background: white;
+}
+
+
+/* ---------- 31. RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 900px) {
+    #desktop-widgets,
+    .desktop-widgets {
+        width: 210px;
+    }
+
+    .app-window,
+    .window {
+        left: 10%;
+        width: 80vw;
+    }
+
+    #desktop-icons,
+    .desktop-icons {
+        grid-template-rows: repeat(5, 85px);
+    }
+}
+
+@media (max-width: 650px) {
+    :root {
+        --taskbar-height: 60px;
+    }
+
+    #desktop-header,
+    .desktop-header {
+        top: 10px;
+        left: 12px;
+        right: 12px;
+    }
+
+    #desktop-icons,
+    .desktop-icons {
+        top: 65px;
+        left: 8px;
+        grid-template-rows: repeat(5, 75px);
+        gap: 5px;
+    }
+
+    .desktop-icon,
+    .app-icon,
+    #desktop-icons button {
+        width: 65px;
+        min-height: 68px;
+        font-size: 0.65rem;
+    }
+
+    .desktop-icon .icon,
+    .app-icon .icon,
+    .desktop-icon > span:first-child {
+        font-size: 1.6rem;
+    }
+
+    #desktop-widgets,
+    .desktop-widgets {
+        top: 65px;
+        right: 10px;
+        width: 145px;
+    }
+
+    .widget {
+        padding: 10px;
+        font-size: 0.8rem;
+    }
+
+    .app-window,
+    .window {
+        top: 8%;
+        left: 3%;
+        width: 94vw;
+        height: 78vh;
+        min-width: 0;
+    }
+
+    #taskbar,
+    .taskbar {
+        bottom: 5px;
+        gap: 4px;
+        min-height: 55px;
+        padding: 6px;
+    }
+
+    #taskbar button,
+    .taskbar button {
+        width: 37px;
+        height: 37px;
+        font-size: 1.1rem;
+    }
+
+    #system-tray,
+    .system-tray {
+        gap: 4px;
+        margin-left: 3px;
+        padding-left: 5px;
+    }
+
+    #system-tray span,
+    .system-tray span {
+        font-size: 0.65rem;
+    }
+
+    .layout-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .layout-options button {
+        min-height: 90px;
+    }
+
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    #login-screen,
+    #account-screen,
+    #logout-screen {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #goku-login-character,
+    #goku-logout-character {
+        font-size: 4rem;
+    }
+}
+
+
+/* ---------- 32. REDUCED MOTION ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
